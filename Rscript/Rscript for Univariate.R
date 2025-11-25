@@ -1,0 +1,7 @@
+rm(list = ls())
+library(survival)
+library(survminer)
+library(RegParallel)
+Data <- read.csv("TCGA_EOCRC.csv")
+res5 <- RegParallel(data = Data, formula = 'Surv(os,vital) ~ [*]', FUN = function(formula, data) coxph(formula = formula, data = data, ties = 'breslow', singular.ok = TRUE), FUNtype = 'coxph', variables = colnames(Data)[4:ncol(Data)], blocksize = 2, p.adjust = "BH")
+write.csv(res5,file="TCGA_EOCRC_Uni.csv")
